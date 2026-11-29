@@ -248,7 +248,7 @@
 	// Set appropriate ready timers and limits for machines functions
 	injector_ready = world.time + MISC_INJECTOR_TIMEOUT
 	scramble_ready = world.time + SCRAMBLE_TIMEOUT
-	joker_ready = world.time + JOKER_TIMEOUT
+	joker_ready = world.time + ((connected_scanner?.precision_coeff >= 4) ? 30 SECONDS : JOKER_TIMEOUT)
 	COOLDOWN_START(src, enzyme_copy_timer, ENZYME_COPY_BASE_COOLDOWN)
 
 	// Set the default tgui state
@@ -577,7 +577,7 @@
 					if((tgui_view_state["jokerActive"]) && (joker_ready < world.time))
 						var/truegenes = GET_SEQUENCE(path)
 						newgene = truegenes[genepos]
-						joker_ready = world.time + JOKER_TIMEOUT - (JOKER_UPGRADE * (connected_scanner.precision_coeff-1))
+						joker_ready = world.time + ((connected_scanner.precision_coeff >= 4) ? 30 SECONDS : JOKER_TIMEOUT - (JOKER_UPGRADE * (connected_scanner.precision_coeff-1)))
 						tgui_view_state["jokerActive"] = FALSE
 					else
 						var/current_letter = gene_letters.Find(sequence[genepos])
